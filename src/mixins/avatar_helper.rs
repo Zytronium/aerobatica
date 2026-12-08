@@ -13,13 +13,16 @@
 // pitch, over the top of a loop included.
 fn on_after(
     game: &crate::game::Game<'_>,
+    first_person: Option<&mod_api::FirstPersonBody>,
     out: &mut Vec<horizon_client_render::render_geometry::Vertex>,
-    camera: glam::DVec3,
     alpha: f64,
 ) {
     let Some(m) = game.player_model.as_ref() else {
         return;
     };
+    let offset =
+        first_person.map_or(glam::Vec3::ZERO, |body| glam::Vec3::from_array(body.offset));
+    let camera = glam::DVec3::from_array(game.view.eye) - offset.as_dvec3();
     if !m.extra.fall_flying || m.extra.auto_spin_attack || !crate::aerobatica::is_enabled() {
         return;
     }

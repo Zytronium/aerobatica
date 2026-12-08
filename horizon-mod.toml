@@ -10,7 +10,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "2b77287de099c9316278ba7ac4d83590fdb7ef30"
+horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
 
 [[native.module]]
@@ -70,7 +70,7 @@ result = "()"
 helper = "src/mixins/avatar_helper.rs"
 bindings = [
     { name = "game", ty = "&crate::game::Game<'_>", value = "self" },
+    { name = "first_person", ty = "Option<&mod_api::FirstPersonBody>", value = "first_person" },
     { name = "out", ty = "&mut Vec<horizon_client_render::render_geometry::Vertex>", value = "&mut *out" },
-    { name = "camera", ty = "glam::DVec3", value = "camera" },
     { name = "alpha", ty = "f64", value = "alpha" },
 ]
