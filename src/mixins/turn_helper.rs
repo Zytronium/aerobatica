@@ -7,7 +7,7 @@
 //   Standard vanilla mouse look (yaw & pitch).
 
 fn on_mouse_look(game: &mut crate::game::Game<'_>) {
-    let look = game.look_options();
+    let mut look = game.look_options();
     let time = game.started.elapsed().as_secs_f64();
     let pointer = game.captured || game.agent_pointer;
     let is_playing = match game.screen {
@@ -18,6 +18,18 @@ fn on_mouse_look(game: &mut crate::game::Game<'_>) {
         && is_playing
         && (game.player.is_some() || game.studio.flying());
     let active = game.focused || game.agent_pointer;
+    if active
+        && grabbed
+        && mod_api::__private::listened(mod_api::HookId::CalculatePlayerTurn)
+        && let Some(remote) = &game.remote
+    {
+        game.native_calculate_player_turn(
+            game.own_entity_id(),
+            remote.profile,
+            &mut look.sensitivity,
+            &mut look.smooth_camera,
+        );
+    }
     if let Some((xo, yo)) = game
         .mouse
         .handle_accumulated_movement(time, active, grabbed, look)

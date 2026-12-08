@@ -44,6 +44,7 @@ bindings = [
 id = "turn-handler"
 target = "horizon_client::game::pointer_capture::Game<'_>::apply_mouse_look"
 kind = "OVERWRITE"
+fingerprint = "c1ee9d3c2974b254b32cc69083fbf90f7cd257fcd5b3ce56ab346588a6f65a56"
 helper = "src/mixins/turn_helper.rs"
 bindings = [
     { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
